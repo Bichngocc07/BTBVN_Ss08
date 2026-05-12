@@ -1,15 +1,13 @@
 CREATE DATABASE BTBVN_Ss07;
 USE BTBVN_Ss07;
 
--- 1. Bảng Khóa học
 CREATE TABLE KhoaHoc (
     MaKH VARCHAR(10) PRIMARY KEY,
     TenKH VARCHAR(100),
     ThoiGian VARCHAR(50),
-    TrangThai VARCHAR(50) -- 'Hoạt động' hoặc 'Không hoạt động'
+    TrangThai VARCHAR(50) 
 );
 
--- 2. Bảng Môn học
 CREATE TABLE MonHoc (
     MaMH VARCHAR(10) PRIMARY KEY,
     TenMH VARCHAR(100),
@@ -19,7 +17,6 @@ CREATE TABLE MonHoc (
     FOREIGN KEY (MaKH) REFERENCES KhoaHoc(MaKH)
 );
 
--- 3. Bảng Sinh viên
 CREATE TABLE SinhVien (
     MaSV VARCHAR(10) PRIMARY KEY,
     TenSV VARCHAR(100),
@@ -30,7 +27,6 @@ CREATE TABLE SinhVien (
     TrangThai VARCHAR(50)
 );
 
--- 4. Bảng Căn cước công dân
 CREATE TABLE CCCD (
     MaThe VARCHAR(20) PRIMARY KEY,
     SoCCCD VARCHAR(20) UNIQUE,
@@ -40,7 +36,6 @@ CREATE TABLE CCCD (
     FOREIGN KEY (MaSV) REFERENCES SinhVien(MaSV)
 );
 
--- 5. Bảng Đăng ký và Kết quả
 CREATE TABLE DangKy (
     MaDK INT PRIMARY KEY AUTO_INCREMENT,
     MaMH VARCHAR(10),
@@ -50,7 +45,6 @@ CREATE TABLE DangKy (
     FOREIGN KEY (MaMH) REFERENCES MonHoc(MaMH),
     FOREIGN KEY (MaSV) REFERENCES SinhVien(MaSV)
 );
--- a.2a.	Thêm dữ liệu vào mỗi bảng tối thiểu 5 dữ liệu
 -- 2.1 KhoaHoc
 INSERT INTO KhoaHoc VALUES
 ('K01', 'Cong nghe thong tin', '4 nam', 'Hoat dong'),
